@@ -1,0 +1,43 @@
+apiVersion: tetravite.dev/v1alpha1
+kind: Tool
+metadata:
+  name: seo-technical-auditor
+  version: 1.0.0
+  description: Single-page technical SEO audit proof of concept
+spec:
+  runtime: python
+  python: '>=3.11'
+  entrypoint: seo_auditor.main:main
+  command: seo-technical-auditor
+  inputSchema: schemas/input.json
+  outputSchema: schemas/output.json
+  capabilities:
+    - http.fetch
+  limits:
+    timeoutSeconds: 20
+    maxResponseBytes: 2000000
+  security:
+    networkAccess: public-http-only
+    note: Hostname/IP validation is best-effort; deploy behind an egress proxy for production SSRF protection.
+
+  # Proposed TETRA contract profile. Extension fields are not yet a formal standard.
+  tetra:
+    contract:
+      manifest: tetravite.yaml
+      inputSchema: schemas/input.json
+      outputSchema: schemas/output.json
+      interface: json-stdin-stdout
+    execution:
+      runtime: python
+      command: seo-technical-auditor
+      deterministic: false # Live HTTP responses can change
+    trust:
+      testCommand: pytest -q
+      validation: json-schema-contract
+      isolation: external-egress-proxy-required-for-production
+    composition:
+      role: tool
+      invocation: synchronous
+      input: json
+      output: json
+      orchestration: external # No bundled orchestrator or autonomous agent

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TETRAVITE SEO Auditor Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["url", "final_url", "status_code", "score", "checks", "issues"],
+  "properties": {
+    "url": {"type": "string"},
+    "final_url": {"type": "string"},
+    "status_code": {"type": "integer"},
+    "score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "checks": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "issues": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["code", "severity", "message"], "properties": {"code": {"type": "string"}, "severity": {"enum": ["warning", "error"]}, "message": {"type": "string"}}}}
+  }
+}

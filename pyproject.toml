@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tetravite-spec"
+version = "0.1.0"
+description = "Proposed TETRAVITE manifest specification and validator"
+requires-python = ">=3.11"
+dependencies = ["PyYAML==6.0.2", "jsonschema==4.23.0"]
+
+[project.scripts]
+tetravite-validate = "tetravite_spec.validate:main"
+
+[tool.setuptools.package-data]
+tetravite_spec = ["*.json"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

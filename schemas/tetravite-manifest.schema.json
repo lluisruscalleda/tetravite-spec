@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tetravite/v1alpha1/manifest.schema.json",
+  "title": "TETRAVITE manifest (proposal v1alpha1)",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "tetravite.dev/v1alpha1"
+    },
+    "kind": {
+      "const": "Tool"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "runtime",
+        "entrypoint",
+        "command",
+        "inputSchema",
+        "outputSchema",
+        "capabilities",
+        "limits",
+        "security",
+        "tetra"
+      ],
+      "properties": {
+        "runtime": {
+          "const": "python"
+        },
+        "python": {
+          "type": "string"
+        },
+        "entrypoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputSchema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputSchema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "limits": {
+          "type": "object",
+          "required": [
+            "timeoutSeconds",
+            "maxResponseBytes"
+          ],
+          "properties": {
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxResponseBytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "security": {
+          "type": "object",
+          "required": [
+            "networkAccess"
+          ],
+          "properties": {
+            "networkAccess": {
+              "enum": [
+                "none",
+                "public-http-only"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "tetra": {
+          "type": "object",
+          "required": [
+            "contract",
+            "execution",
+            "trust",
+            "composition"
+          ],
+          "properties": {
+            "contract": {
+              "type": "object",
+              "required": [
+                "manifest",
+                "inputSchema",
+                "outputSchema",
+                "interface"
+              ],
+              "properties": {
+                "manifest": {
+                  "const": "tetravite.yaml"
+                },
+                "inputSchema": {
+                  "type": "string"
+                },
+                "outputSchema": {
+                  "type": "string"
+                },
+                "interface": {
+                  "const": "json-stdin-stdout"
+                }
+              }
+            },
+            "execution": {
+              "type": "object",
+              "required": [
+                "runtime",
+                "command",
+                "deterministic"
+              ],
+              "properties": {
+                "runtime": {
+                  "const": "python"
+                },
+                "command": {
+                  "type": "string"
+                },
+                "deterministic": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "trust": {
+              "type": "object",
+              "required": [
+                "testCommand",
+                "validation",
+                "isolation"
+              ],
+              "properties": {
+                "testCommand": {
+                  "type": "string"
+                },
+                "validation": {
+                  "const": "json-schema-contract"
+                },
+                "isolation": {
+                  "type": "string"
+                }
+              }
+            },
+            "composition": {
+              "type": "object",
+              "required": [
+                "role",
+                "invocation",
+                "input",
+                "output",
+                "orchestration"
+              ],
+              "properties": {
+                "role": {
+                  "const": "tool"
+                },
+                "invocation": {
+                  "const": "synchronous"
+                },
+                "input": {
+                  "const": "json"
+                },
+                "output": {
+                  "const": "json"
+                },
+                "orchestration": {
+                  "const": "external"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
